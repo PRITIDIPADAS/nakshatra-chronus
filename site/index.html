@@ -37,7 +37,6 @@
     <p class="lede">Every pixel of SPHEREx sees its own colour of infrared light. A star that never changed still looks brighter or fainter when it lands on a different pixel. CHRONOS is the physics and the software that decide whether a change is in the sky, or only in the colour, the camera or the calibration.</p>
     <div class="ctas">
       <a class="btn" href="observatory.html">Open the observatory</a>
-      <a class="btn ghost" href="media/chronos_demo.mp4">Watch the 30 second demo</a>
       <a class="textlink" href="deck.html">Read the slides</a>
     </div>
     <p class="byline">By Pritidipa Das. Open source under Apache 2.0.</p>
@@ -152,7 +151,6 @@
       </div>
       <p class="film-cap" id="filmCap" aria-live="polite"></p>
     </div>
-    <p class="film-alt">Prefer a recording? <a href="media/chronos_demo.mp4">Watch the 30 second walk through the observatory</a>.</p>
   </div>
 </section>
 
@@ -308,7 +306,7 @@
 
 <section id="real" class="wrap" aria-labelledby="realH">
   <h2 id="realH">On the real SPHEREx sky</h2>
-  <p class="intro">The real-data path runs on GitHub Actions against NASA IRSA. Native 2040 × 2040 DR1 exposures are downloaded with their spectral WCS, absolute gain and solid angle maps, checked against archive checksums, and used for calibrated injection and recovery. Each planted source carries its own photon noise.</p>
+  <p class="intro">The real-data path runs as an automated workflow against NASA IRSA. Native 2040 × 2040 DR1 exposures are downloaded with their spectral WCS, absolute gain and solid angle maps, checked against archive checksums, and used for calibrated injection and recovery. Each planted source carries its own photon noise.</p>
   <div class="two">
     <figure>
       <div id="fieldChart" class="chart tall" role="img" aria-label="Recovery fraction in seven real fields at three flux levels"></div>
@@ -328,7 +326,7 @@
   <div class="two skyrow">
     <figure>
       <div id="skyChart" class="chart" role="img" aria-label="Recovery at twice the 5 sigma limit against how much noisier the sky is than the pipeline variance, six real fields"></div>
-      <figcaption>The sky sets the limit. Each dot is one real field: recovery at twice the 5σ limit against the measured pixel scatter divided by the pipeline noise. Nebular emission makes the cloud sky up to 5.5 times noisier than the camera alone. GitHub Actions run 45787598732.</figcaption>
+      <figcaption>The sky sets the limit. Each dot is one real field: recovery at twice the 5σ limit against the measured pixel scatter divided by the pipeline noise. Nebular emission makes the cloud sky up to 5.5 times noisier than the camera alone. Recorded validation run 45787598732.</figcaption>
     </figure>
     <div class="prose">
       <h3>A zero turned into physics</h3>
@@ -339,7 +337,7 @@
 
   <div class="holdout" id="holdout">
     <h3>A prediction made before looking</h3>
-    <p>The sky-aware rule was built on the pilot fields, so those fields cannot test it. Before downloading six new fields (Chamaeleon I, Serpens, Corona Australis, NGC 2264, IC 348 and a southern control), the predictions and the rule for adopting it were committed to the repository: <a href="https://github.com/PRITIDIPADAS/nakshatra-chronus/blob/main/docs/PREREGISTRATION_SKY_AWARE_NOISE_2026-11-26.md">the preregistration</a>.</p>
+    <p>The sky-aware rule was built on the pilot fields, so those fields cannot test it. Before downloading six new fields (Chamaeleon I, Serpens, Corona Australis, NGC 2264, IC 348 and a southern control), the predictions and the rule for adopting it were recorded in a preregistration dated 26 November 2026.</p>
     <div id="holdoutResult" class="holdout-result"><p>Loading the result of run 45835103107.</p></div>
   </div>
   <div class="two">
@@ -373,10 +371,6 @@
   <h2 id="galH">Every figure, screen and film</h2>
   <p class="intro">Click any picture to open it full size. All are drawn by the project’s own code from simulated data or NASA archive data.</p>
   <div class="gal" id="gal">
-    <figure class="gal-video">
-      <video src="media/chronos_demo.mp4" controls muted playsinline preload="metadata" poster="figures/app_sky.png"></video>
-      <figcaption>Thirty seconds through the observatory.</figcaption>
-    </figure>
   </div>
 </section>
 
@@ -431,7 +425,7 @@ python scripts/calibrate_engine.py              <span class="cm"># retrain and r
     <ul class="stack-list">
       <li><b>Data</b> SPHEREx QR2, QR3 and DR1 from NASA IRSA; Gaia DR3; AllWISE; JPL Horizons and SBIdent; Rubin alerts through ALeRCE</li>
       <li><b>Science code</b> numpy, scipy, astropy, astroquery, scikit-learn, FastAPI</li>
-      <li><b>Checks</b> pytest on every push, real archive runs on GitHub Actions, MATLAB cross-check in Octave, SHA-256 sealed evidence passports</li>
+      <li><b>Checks</b> pytest on every push, automated real-archive runs, MATLAB cross-check in Octave, SHA-256 sealed evidence passports</li>
       <li><b>Interface</b> plain JavaScript, canvas and SVG, no build step, works offline</li>
     </ul>
   </div>
@@ -445,11 +439,43 @@ python scripts/calibrate_engine.py              <span class="cm"># retrain and r
       <p>A 45 minute lesson for ages 14 to 18 uses the blink, the filter lab and the real-sky chart. Students count false changes, compute a wavelength by hand and argue about whether “unknown” is a good answer. Printable worksheet and answer key included; the five minute story of one star is in English and Bangla.</p>
       <div class="ctas"><a class="btn" href="classroom.html">Open the classroom kit</a><a class="btn ghost" href="story.html">Read the story</a></div>
     </div>
-    <div>
+    <div class="check-intro">
       <h2>Check it yourself</h2>
-      <p>Every result has a command that reproduces it, and a script that compares a fresh real-data run with the recorded numbers field by field. Written for an astronomer outside the project.</p>
-      <div class="ctas"><a class="btn" href="https://github.com/PRITIDIPADAS/nakshatra-chronus/blob/main/docs/REPRODUCE.md">Reproduction guide</a><a class="btn ghost" href="https://github.com/PRITIDIPADAS/nakshatra-chronus/actions">Real-data runs</a></div>
+      <p>Every result has a command that reproduces it, and a script that compares a fresh real-data run with the recorded numbers field by field. The guide below is available directly on this page, without a login.</p>
     </div>
+    <article class="reproduction-guide" id="reproduce" aria-labelledby="reproduceH">
+      <h2 id="reproduceH">Reproduce every result</h2>
+      <p>Written for an astronomer outside the project. Each step names the command and the number it should give. Nothing needs a login: SPHEREx data come from the public NASA IRSA archive.</p>
+
+      <h3>1. The code and its tests <span>(5 minutes)</span></h3>
+      <p>From a local checkout of the project, install the dependencies and run the full test suite:</p>
+      <pre class="code reproduction-code"><code>pip install -r requirements.txt -r research_discovery/requirements-research.txt
+python -m pytest tests research_discovery/tests -q  <span class="cm"># 468 tests pass</span></code></pre>
+
+      <h3>2. The MATLAB cross-check <span>(2 minutes, needs GNU Octave)</span></h3>
+      <pre class="code reproduction-code"><code>python -m pytest tests/test_matlab_crosscheck.py -q  <span class="cm"># Python and MATLAB agree</span>
+octave --eval "addpath('matlab'); export_lvf_curves('/tmp/lvf.json')"</code></pre>
+
+      <h3>3. The practice-sky engine <span>(about 40 minutes on 2 cores)</span></h3>
+      <pre class="code reproduction-code"><code>python scripts/calibrate_engine.py  <span class="cm"># writes data/validation.json</span></code></pre>
+      <p>Expect 98.4 percent right when it decides, and 0 of 118 camera effects called a sky change. The random seeds are fixed, so the numbers repeat exactly.</p>
+
+      <h3>4. The seven real DR1 fields <span>(about 40 minutes, needs internet)</span></h3>
+      <pre class="code reproduction-code"><code>python -m research_discovery.spherex.run_multifield_jy_pilot --out /tmp/pilot
+python -m research_discovery.spherex.summarize_injection_diagnostics /tmp/pilot --json /tmp/pilot/diag.json
+python scripts/check_reproduction.py /tmp/pilot/diag.json  <span class="cm"># compares with data/injection_diagnostics.json</span></code></pre>
+      <p>The archive files are checked against IRSA's own MD5 sums and kept with SHA-256 hashes, so a different file is detected rather than silently used. The same run is recorded in the automated validation workflow, “SPHEREx multi-field calibrated Jy pilot”.</p>
+
+      <h3>5. The held-out test</h3>
+      <p><code>docs/PREREGISTRATION_SKY_AWARE_NOISE_2026-11-26.md</code> states the predictions and the decision rule; its Result section reports run 45835103107. To rerun and score it yourself:</p>
+      <pre class="code reproduction-code"><code>python -m research_discovery.spherex.run_multifield_jy_pilot --field-set holdout --out /tmp/holdout | tee /tmp/holdout.log
+python -m research_discovery.spherex.summarize_injection_diagnostics /tmp/holdout >> /tmp/holdout.log
+python scripts/evaluate_holdout.py /tmp/holdout.log</code></pre>
+      <p>The scorer reads the per-field lines and the sky-aware lines, works out P1 to P4 and the decision, and overwrites <code>data/holdout_result.json</code>. Compare it with the recorded file.</p>
+
+      <h3>What to send back</h3>
+      <p>Record the output of step 4's check, the commit you ran, and anything that differs.</p>
+    </article>
   </div>
 </section>
 
@@ -501,9 +527,7 @@ python scripts/calibrate_engine.py              <span class="cm"># retrain and r
         <li><a href="story.html">The story of one star, English and Bangla</a></li>
         <li><a href="classroom.html">Classroom kit and worksheet</a></li>
         <li><a href="deck.html">Slides</a></li>
-        <li><a href="media/chronos_demo.mp4">Demo video</a></li>
-        <li><a href="https://github.com/PRITIDIPADAS/nakshatra-chronus">Source code on GitHub</a></li>
-        <li><a href="https://github.com/PRITIDIPADAS/nakshatra-chronus/actions">Real-data runs on GitHub Actions</a></li>
+        <li><a href="https://github.com/PRITIDIPADAS/nakshatra-chronus">Source project and history</a></li>
       </ul>
     </div>
   </div>
