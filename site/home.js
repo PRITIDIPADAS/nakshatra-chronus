@@ -652,7 +652,6 @@ $$(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
 (() => {
   const host = $("#pipe");
   if (!host) return;
-  const GH = "https://github.com/PRITIDIPADAS/nakshatra-chronus/blob/main/";
   const steps = [
     ["Search the archive", "Finds every SPHEREx exposure over a place in NASA IRSA, with Gaia stars and known asteroids.", "backend/connectors.py", "tests/test_live.py"],
     ["Download and check", "Native 2040 × 2040 files with every extension, checked against IRSA’s MD5 and kept with SHA-256.", "research_discovery/spherex/run_real_field_audit.py", "research_discovery/tests/test_multifield_jy_pilot.py"],
@@ -669,7 +668,7 @@ $$(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
   const show = i => {
     const [t, d, f, tf] = steps[i];
     $$(".pnode", host).forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-    $("#pipeDetail").innerHTML = `<h4>${i + 1}. ${t}</h4><p>${d}</p><p class="paths">Code: <a href="${GH}${f}">${f}</a><br>Tested in: <a href="${GH}${tf}">${tf}</a></p>`;
+    $("#pipeDetail").innerHTML = `<h4>${i + 1}. ${t}</h4><p>${d}</p><p class="paths">Code: ${f}<br>Tested in: ${tf}</p>`;
   };
   host.addEventListener("click", e => { const b = e.target.closest(".pnode"); if (b) show(+b.dataset.i); });
   show(0);
@@ -695,15 +694,14 @@ $$(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
   if (!host) return;
   const d = await getJSON("data/repo_map.json");
   if (!d) return;
-  const GH = "https://github.com/PRITIDIPADAS/nakshatra-chronus/blob/main/";
   const max = d.folders[0].lines, tot = Object.values(d.lines_by_language).reduce((a, b) => a + b, 0);
-  host.innerHTML = `<p class="repo-sum"><b>${d.files.length}</b> source files, <b>${tot.toLocaleString()}</b> lines: ${Object.entries(d.lines_by_language).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v.toLocaleString()}`).join(", ")}. <b>${d.workflows}</b> GitHub workflows, <b>${d.docs}</b> written documents.</p>` +
+  host.innerHTML = `<p class="repo-sum"><b>${d.files.length}</b> source files, <b>${tot.toLocaleString()}</b> lines: ${Object.entries(d.lines_by_language).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v.toLocaleString()}`).join(", ")}. <b>${d.workflows}</b> automated workflows, <b>${d.docs}</b> written documents.</p>` +
     d.folders.slice(0, 16).map(f => `<div class="rbar"><span class="rname">${f.folder}</span><span class="rtrack"><span style="width:${(100 * f.lines) / max}%"></span></span><span class="rnum">${f.lines.toLocaleString()} lines, ${f.files} files</span></div>`).join("");
   const list = $("#repoFiles"), q = $("#repoQ");
   const render = () => {
     const s = q.value.trim().toLowerCase();
     const rows = d.files.filter(f => !s || (f.path + " " + f.about).toLowerCase().includes(s)).slice(0, s ? 60 : 14);
-    list.innerHTML = rows.map(f => `<li><a href="${GH}${f.path}">${f.path}</a><span>${f.lang}, ${f.lines} lines</span>${f.about ? `<em>${f.about.replace(/</g, "&lt;")}</em>` : ""}</li>`).join("") || "<li>No file matches.</li>";
+    list.innerHTML = rows.map(f => `<li><span class="repo-file-name">${f.path}</span><span>${f.lang}, ${f.lines} lines</span>${f.about ? `<em>${f.about.replace(/</g, "&lt;")}</em>` : ""}</li>`).join("") || "<li>No file matches.</li>";
   };
   q.addEventListener("input", render); render();
 })();
@@ -723,15 +721,13 @@ $$(".tabs [role=tab]").forEach(t => t.addEventListener("click", () => {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("a", rail).forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach(s => io.observe(s));
   const atlas = $("#atlas"), body = $("#atlasBody"), q = $("#atlasQ");
-  const GH = "https://github.com/PRITIDIPADAS/nakshatra-chronus/blob/main/";
   const items = [
     ["Sections", secs.map(s => [s.querySelector("h2").textContent, "#" + s.id])],
     ["Pages", [["The observatory, twelve chapters", "observatory.html"], ["Ten laboratories", "lab.html"], ["Causal sky twin", "causal-lab.html"], ["Research tools", "chronos-lab.html"], ["The story of one star, English and Bangla", "story.html"], ["Classroom kit", "classroom.html"], ["Slides", "deck.html"]]],
     ["Simulations", [["The blink", "#top"], ["Filter lab", "#physics"], ["Planet X parallax", "#sims"], ["A star hidden by a cloud", "#sims"], ["The forty second film", "#film"]]],
-    ["Data", [["Practice-sky validation", "data/validation.json"], ["Seven real fields", "data/real_fields.json"], ["Per-injection diagnostics", "data/injection_diagnostics.json"], ["Whole sky tiles", "data/sky_tiles.json"], ["Real QR3 planting", "data/real_injection.json"], ["MATLAB filter curves", "data/lvf_curves.json"], ["Repository map", "data/repo_map.json"]]],
-    ["Documents", [["README", GH + "README.md"], ["Methods", GH + "docs/METHODS.md"], ["Validation", GH + "docs/VALIDATION.md"], ["Limits", GH + "docs/LIMITS.md"], ["Reproduce every result", GH + "docs/REPRODUCE.md"], ["Preregistration", GH + "docs/PREREGISTRATION_SKY_AWARE_NOISE_2026-11-26.md"], ["Lupus III investigation", GH + "docs/SPHEREX_LUPUS_III_ZERO_RECOVERY_INVESTIGATION_2026-11-25.md"]]],
-    ["Media", [["Demo video", "media/chronos_demo.mp4"], ["Slides as PDF", "media/CHRONOS_deck.pdf"], ["Slides as PowerPoint", "media/Nakshatra_CHRONOS.pptx"], ["All figures", "#gallery"]]],
-    ["Code", [["Source on GitHub", "https://github.com/PRITIDIPADAS/nakshatra-chronus"], ["Real-data runs", "https://github.com/PRITIDIPADAS/nakshatra-chronus/actions"], ["MATLAB folder", "https://github.com/PRITIDIPADAS/nakshatra-chronus/tree/main/matlab"], ["Repository map", "#code"]]],
+    ["Data", [["Practice-sky validation", "data/validation.json"], ["Seven real fields", "data/real_fields.json"], ["Per-injection diagnostics", "data/injection_diagnostics.json"], ["Whole sky tiles", "data/sky_tiles.json"], ["Real QR3 planting", "data/real_injection.json"], ["MATLAB filter curves", "data/lvf_curves.json"]]],
+    ["Documents", [["Reproduce every result", "#reproduce"]]],
+    ["Media", [["Slides as PDF", "media/CHRONOS_deck.pdf"], ["Slides as PowerPoint", "media/Nakshatra_CHRONOS.pptx"], ["All figures", "#gallery"]]],
   ];
   const render = () => {
     const s = q.value.trim().toLowerCase();
