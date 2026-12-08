@@ -331,6 +331,14 @@ kbd { font-family: var(--sans); font-size: .75rem; border: 1px solid var(--rule)
 .holdout-result table { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: .95rem; }
 .holdout-result th, .holdout-result td { border-bottom: 1px solid var(--rule); padding: 7px 8px; text-align: left; }
 
+.reproduction-guide { grid-column: 1 / -1; margin-top: 18px; padding: clamp(18px, 3vw, 30px); background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; }
+.reproduction-guide h2 { margin-bottom: 8px; }
+.reproduction-guide h3 { margin: 24px 0 7px; font-size: 1.3rem; }
+.reproduction-guide h3 span { font: 500 .78em var(--sans); color: var(--graphite); }
+.reproduction-guide p { max-width: 78ch; }
+.reproduction-guide .reproduction-code { margin: 10px 0 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.repo-file-name { color: var(--ink) !important; font-weight: 600; }
+
 /* scroll reveals */
 .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
 .rv.in { opacity: 1; transform: none; }
